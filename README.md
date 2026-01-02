@@ -34,3 +34,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## My Steps to Getting Started
+
+1. Created Next.js project with the following command `pnpm create next-app@latest {app name} --yes`. Used `--yes` to skip all the prompts and use the defaults.
+
+2. Adding Sass to the project with `pnpm add sass`. Renamed any `.css` files to `.scss`, and changed any `import` statements.
