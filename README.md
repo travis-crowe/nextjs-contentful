@@ -40,3 +40,5 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 1. Created Next.js project with the following command `pnpm create next-app@latest {app name} --yes`. Used `--yes` to skip all the prompts and use the defaults.
 
 2. Adding Sass to the project with `pnpm add sass`. Renamed any `.css` files to `.scss`, and changed any `import` statements.
+
+3. Adding Contentful to the project with `pnpm add contentful`. Ended up using GraphQL to pull in the Contentful data and maintain the default use of the app router and server side rendering.
