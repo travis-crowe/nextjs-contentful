@@ -8,14 +8,26 @@ query {
     fullName
     phone
     email
+    photo {
+      url
+      title
+      width
+      height
+    }
   }
 }
 `;
 
 export type Person = {
   fullName: string;
-  phone: number;
+  phone: string;
   email: string;
+  photo: {
+    url: string;
+    title: string | null;
+    width: number;
+    height: number;
+  } | null;
 };
 
 async function fetchPerson(): Promise<Person> {
@@ -41,18 +53,42 @@ export default async function Home() {
     <div
       className={clsx(
         'flex items-center justify-center',
-        'min-h-screen font-sans bg-white/70',
+        'min-h-screen font-sans bg-neutral-900/90',
       )}
     >
       <main
         className={clsx(
-          'grid grid-cols-6',
+          'grid grid-cols-6 gap-3',
           'min-h-screen w-full max-w-6xl',
-          'bg-white drop-shadow-2xl',
           'text-slate-900',
+          'bg-white shadow-xl/90 shadow-current/90',
         )}
       >
-        <div className={clsx('col-span-2', 'bg-red-50')}>left column</div>
+        <div className={clsx('col-span-2', 'flex flex-col')}>
+          {person.photo && (
+            <div
+              style={{
+                clipPath:
+                  'polygon(0 0, 100% 0, 100% calc(100% - 2rem), 0 100%)',
+              }}
+            >
+              <Image
+                src={person.photo.url}
+                alt={person.photo.title ?? person.fullName}
+                width={person.photo.width}
+                height={person.photo.height}
+              />
+            </div>
+          )}
+          <div
+            className={clsx('flex-1', 'bg-red-50', '-mt-3 pt-11 px-6 pb-6')}
+            style={{
+              clipPath: 'polygon(0 2rem, 100% 0, 100% 100%, 0 100%)',
+            }}
+          >
+            left column
+          </div>
+        </div>
 
         <div className={clsx('col-span-4')}>right column</div>
       </main>
