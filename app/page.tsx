@@ -1,11 +1,20 @@
 import Image from 'next/image';
+
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
+
+import { latoBold } from '@/constants';
+
 import clsx from 'clsx';
+import { SocialMediaLink } from '@/components';
 
 const url = `https://graphql.contentful.com/content/v1/spaces/${process.env.CONTENTFUL_SPACE_ID}`;
 const query = `
 query {
   person(id: "4gARO46Sm5xCk6lMVowbYb") {
     fullName
+    tagline
+    socialMedia
     phone
     email
     photo {
@@ -19,15 +28,17 @@ query {
 `;
 
 export type Person = {
-  fullName: string;
-  phone: string;
-  email: string;
-  photo: {
+  photo?: {
     url: string;
     title: string | null;
     width: number;
     height: number;
   } | null;
+  fullName: string;
+  tagline?: string;
+  socialMedia?: string[];
+  email: string;
+  phone: string;
 };
 
 async function fetchPerson(): Promise<Person> {
@@ -80,82 +91,52 @@ export default async function Home() {
               />
             </div>
           )}
+
           <div
-            className={clsx('flex-1', 'bg-red-50', '-mt-3 pt-11 px-6 pb-6')}
+            className={clsx(
+              'flex-1',
+              'bg-red-900 text-white',
+              '-mt-3 pt-11 px-6 pb-6',
+            )}
             style={{
               clipPath: 'polygon(0 2rem, 100% 0, 100% 100%, 0 100%)',
             }}
           >
-            left column
+            <section>
+              <h1 className={clsx(latoBold.className, 'text-4xl')}>
+                {person.fullName}
+              </h1>
+
+              {person.tagline && <p>{person.tagline}</p>}
+
+              <ul className={clsx('mt-3')}>
+                {person.socialMedia &&
+                  person.socialMedia.length &&
+                  person.socialMedia.map((link) => (
+                    <li key={link} className={clsx('flex items-center gap-2')}>
+                      <SocialMediaLink link={link} />
+                    </li>
+                  ))}
+                <li className={clsx('flex items-center gap-2')}>
+                  <FontAwesomeIcon
+                    icon={faEnvelope}
+                    className={clsx('size-4 shrink-0')}
+                  />
+                  <span>{person.email}</span>
+                </li>
+                <li className={clsx('flex items-center gap-2')}>
+                  <FontAwesomeIcon
+                    icon={faPhone}
+                    className={clsx('size-4 shrink-0')}
+                  />
+                  <span>{person.phone}</span>
+                </li>
+              </ul>
+            </section>
           </div>
         </div>
 
         <div className={clsx('col-span-4')}>right column</div>
-      </main>
-    </div>
-  );
-
-  return (
-    <div className="flex min-h-screen items-center justify-center font-sans bg-white/60">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <h2 className="max-w-xs text-2xl font-semibold leading-9 tracking-tight text-black dark:text-zinc-50">
-            Contentful says hello to {person?.fullName}!
-          </h2>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{' '}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{' '}
-            or the{' '}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{' '}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
       </main>
     </div>
   );

@@ -19,7 +19,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@components": ["./components/index.ts"],
+      "@components/*": ["./components/*"],
+      "@constants": ["./constants/index.ts"],
+      "@constants/*": ["./constants/*"]
     }
   },
   "include": [

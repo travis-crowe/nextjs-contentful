@@ -1,17 +1,8 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+// import { Geist, Geist_Mono } from 'next/font/google';
+import { latoRegular } from '@/constants';
 import './globals.scss';
 import clsx from 'clsx';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -27,8 +18,8 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={clsx(
-          geistSans.variable,
-          geistMono.variable,
+          latoRegular.className,
+          'text-md',
           'antialiased',
           "bg-[url('/worn-concrete-floor-texture.webp')] bg-size-[auto_500px]",
         )}
