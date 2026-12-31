@@ -3,60 +3,14 @@ import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
 
-import { latoBold } from '@/constants';
+import { latoBold, PERSON_ID } from '@/constants';
+import { fetchPerson } from '@/lib/contentful/person';
 
 import clsx from 'clsx';
-import { SocialMediaLink } from '@/components';
-
-const url = `https://graphql.contentful.com/content/v1/spaces/${process.env.CONTENTFUL_SPACE_ID}`;
-const query = `
-query {
-  person(id: "4gARO46Sm5xCk6lMVowbYb") {
-    fullName
-    tagline
-    socialMedia
-    phone
-    email
-    photo {
-      url
-      title
-      width
-      height
-    }
-  }
-}
-`;
-
-export type Person = {
-  photo?: {
-    url: string;
-    title: string | null;
-    width: number;
-    height: number;
-  } | null;
-  fullName: string;
-  tagline?: string;
-  socialMedia?: string[];
-  email: string;
-  phone: string;
-};
-
-async function fetchPerson(): Promise<Person> {
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.CONTENTFUL_DELIVERY_TOKEN}`,
-    },
-    body: JSON.stringify({ query }),
-  });
-
-  const data = await response.json();
-  return data.data.person as Person;
-}
+import { ResumeSection, SocialMediaLink } from '@/components';
 
 export default async function Home() {
-  const person = await fetchPerson();
+  const person = await fetchPerson(PERSON_ID);
 
   console.log('Person', person);
 
@@ -111,8 +65,7 @@ export default async function Home() {
 
               <ul className={clsx('mt-3')}>
                 {person.socialMedia &&
-                  person.socialMedia.length &&
-                  person.socialMedia.map((link) => (
+                  person.socialMedia?.map((link) => (
                     <li key={link} className={clsx('flex items-center gap-2')}>
                       <SocialMediaLink link={link} />
                     </li>
@@ -136,7 +89,11 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className={clsx('col-span-4')}>right column</div>
+        <div className={clsx('col-span-4', '-ml-3 p-6')}>
+          <ResumeSection title={'Summary'} collapsible={true}>
+            <p>{person.summary}</p>
+          </ResumeSection>
+        </div>
       </main>
     </div>
   );
