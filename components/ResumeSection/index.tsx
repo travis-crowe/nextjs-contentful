@@ -40,6 +40,13 @@ export const ResumeSection = ({
             onClick={() => {
               setCollapsed((prev) => !prev);
             }}
+            className={clsx(
+              'flex flex-col items-center justify-center',
+              'size-9 cursor-pointer',
+              'rounded-md',
+              'hover:bg-gray-100',
+              'transition-colors duration-300 ease-in-out',
+            )}
           >
             <FontAwesomeIcon icon={collapsed ? faCaretDown : faCaretUp} />
           </button>
@@ -53,7 +60,9 @@ export const ResumeSection = ({
         )}
         inert={collapsed}
       >
-        <div className={clsx('overflow-hidden')}>{children}</div>
+        <div className={clsx('flex flex-col gap-3', 'overflow-hidden')}>
+          {children}
+        </div>
       </div>
     </section>
   );

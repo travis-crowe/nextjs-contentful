@@ -7,7 +7,11 @@ import { latoBold, PERSON_ID } from '@/constants';
 import { fetchPerson } from '@/lib/contentful/person';
 
 import clsx from 'clsx';
-import { ResumeSection, SocialMediaLink } from '@/components';
+import {
+  ExperienceSection,
+  ResumeSection,
+  SocialMediaLink,
+} from '@/components';
 
 export default async function Home() {
   const person = await fetchPerson(PERSON_ID);
@@ -89,10 +93,18 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className={clsx('col-span-4', '-ml-3 p-6')}>
-          <ResumeSection title={'Summary'} collapsible={true}>
+        <div className={clsx('col-span-4', '-ml-3 p-6', 'flex flex-col gap-6')}>
+          <ResumeSection title={'Summary'}>
             <p>{person.summary}</p>
           </ResumeSection>
+
+          {person.experience.length > 0 && (
+            <ResumeSection title={'Experience'} collapsible={true}>
+              {person.experience.map((experience) => (
+                <ExperienceSection key={experience.id} {...experience} />
+              ))}
+            </ResumeSection>
+          )}
         </div>
       </main>
     </div>
