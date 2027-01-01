@@ -1,6 +1,7 @@
 export const CERTIFICATE_FRAGMENT = `
   fragment CertificateFields on Certification {
     id: _id
+    provider
     title
     dateIssued
     expirationDate
@@ -13,6 +14,7 @@ export const CERTIFICATE_FRAGMENT = `
 
 export type Certificate = {
   id: string;
+  provider: string;
   title: string;
   dateIssued: string;
   expirationDate: string;
