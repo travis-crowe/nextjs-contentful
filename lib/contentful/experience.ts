@@ -3,7 +3,7 @@ import { Position, POSITION_FRAGMENT } from './position';
 
 export const EXPERIENCE_FRAGMENT = `
   fragment ExperienceFields on Experience {
-    _id
+    id: _id
     company {
       name
       city
@@ -21,16 +21,6 @@ export const EXPERIENCE_FRAGMENT = `
   ${POSITION_FRAGMENT}
 `;
 
-// Shape returned by ExperienceFields. Unresolved links come back as null.
-export type ExperienceResponse = {
-  _id: string;
-  company: Pick<Company, 'name' | 'city' | 'state'> | null;
-  startDate: string;
-  endDate: string | null;
-  positionsCollection: { items: (Position | null)[] };
-  achievements: string[] | null;
-};
-
 export type Experience = {
   id: string;
   company: Pick<Company, 'name' | 'city' | 'state'> | null;
@@ -40,18 +30,18 @@ export type Experience = {
   achievements: string[];
 };
 
+export type ExperienceResponse = Omit<Experience, 'positions'> & {
+  positionsCollection: { items: (Position | null)[] };
+};
+
 export function toExperience({
-  _id,
   positionsCollection,
-  achievements,
   ...experience
 }: ExperienceResponse): Experience {
   return {
     ...experience,
-    id: _id,
     positions: positionsCollection.items.filter(
       (position) => position !== null,
     ),
-    achievements: achievements ?? [],
   };
 }

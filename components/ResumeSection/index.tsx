@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { use, useState } from 'react';
+import { useState } from 'react';
 
 import { latoBlack } from '@/constants';
 

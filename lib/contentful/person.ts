@@ -5,6 +5,7 @@ import {
   ExperienceResponse,
   toExperience,
 } from './experience';
+import { CERTIFICATE_FRAGMENT, Certificate } from './certificate';
 
 const PERSON_QUERY = `
   query Person($id: String!) {
@@ -26,9 +27,15 @@ const PERSON_QUERY = `
           ...ExperienceFields
         }
       }
+      certificatesCollection(limit: 5) {
+        items {
+          ...CertificateFields
+        }
+      }
     }
   }
   ${EXPERIENCE_FRAGMENT}
+  ${CERTIFICATE_FRAGMENT}
 `;
 
 export type Person = {
@@ -45,10 +52,12 @@ export type Person = {
   phone: string;
   summary: string;
   experience: Experience[];
+  certificate: Certificate[];
 };
 
-type PersonResponse = Omit<Person, 'experience'> & {
+type PersonResponse = Omit<Person, 'experience' | 'certificate'> & {
   experienceCollection: { items: (ExperienceResponse | null)[] };
+  certificatesCollection: { items: (Certificate | null)[] };
 };
 
 export async function fetchPerson(id: string): Promise<Person> {
@@ -61,12 +70,14 @@ export async function fetchPerson(id: string): Promise<Person> {
     throw new Error(`Contentful person not found: ${id}`);
   }
 
-  const { experienceCollection, ...person } = data.person;
+  const { experienceCollection, certificatesCollection, ...person } =
+    data.person;
 
   return {
     ...person,
     experience: experienceCollection.items
       .filter((item) => item !== null)
       .map(toExperience),
+    certificate: certificatesCollection.items.filter((item) => item !== null),
   };
 }

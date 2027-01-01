@@ -8,6 +8,7 @@ import { fetchPerson } from '@/lib/contentful/person';
 
 import clsx from 'clsx';
 import {
+  CertificateSection,
   ExperienceSection,
   ResumeSection,
   SocialMediaLink,
@@ -102,6 +103,14 @@ export default async function Home() {
             <ResumeSection title={'Experience'} collapsible={true}>
               {person.experience.map((experience) => (
                 <ExperienceSection key={experience.id} {...experience} />
+              ))}
+            </ResumeSection>
+          )}
+
+          {person.certificate.length > 0 && (
+            <ResumeSection title={'Certificates'} collapsible={true}>
+              {person.certificate.map((certificate) => (
+                <CertificateSection key={certificate.id} {...certificate} />
               ))}
             </ResumeSection>
           )}

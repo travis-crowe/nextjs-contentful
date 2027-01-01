@@ -29,7 +29,7 @@ export const ExperienceSection = ({
           <span>{`${company?.city}, ${stateAbbreviation ?? ''}`}</span>
         </div>
 
-        <div className={clsx('flex items-center gap-2', 'w-52')}>
+        <div className={clsx('flex items-center gap-1', 'w-52')}>
           <FontAwesomeIcon
             icon={faCalendar}
             className={clsx('size-6 shrink-0 text-red-900')}
@@ -52,7 +52,7 @@ export const ExperienceSection = ({
                   {position.title}
                 </span>
 
-                <div className={clsx('flex items-center gap-2', 'w-52')}>
+                <div className={clsx('flex items-center gap-1', 'w-52')}>
                   <FontAwesomeIcon
                     icon={faCalendar}
                     className={clsx('size-6 shrink-0')}
